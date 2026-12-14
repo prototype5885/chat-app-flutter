@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:chat_app_flutter/features/chat/settings/settings_root.dart';
 import 'package:chat_app_flutter/features/chat/user_card.dart';
 import 'package:chat_app_flutter/services/dio_client.dart';
 import 'package:chat_app_flutter/services/schemas.dart';
@@ -76,7 +79,12 @@ class _UserPanelState extends State<UserPanel> {
                     ),
                   ),
                 ),
-                _iconButton(() => {}, const Icon(Icons.settings)),
+                _iconButton(() {
+                  log("Clicked on settings");
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (context) => const Settings()),
+                  );
+                }, const Icon(Icons.settings)),
               ],
             ),
           ),

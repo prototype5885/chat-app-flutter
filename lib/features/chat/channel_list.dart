@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:chat_app_flutter/features/chat/settings/settings_channel.dart';
 import 'package:chat_app_flutter/features/chat/top.dart';
 import 'package:chat_app_flutter/features/icons/hashtag.dart';
 import 'package:chat_app_flutter/features/shared/middle_click_scroll.dart';
@@ -169,6 +170,9 @@ class _ChannelListState extends State<ChannelList> {
           leadingIcon: const Icon(Icons.edit_outlined, size: 18),
           onPressed: () {
             log("Edit channel ID ${c.id}");
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => const SettingsChannel()),
+            );
           },
         ),
       if (owner) ctxMenuDivier(),
