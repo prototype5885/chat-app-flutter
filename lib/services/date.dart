@@ -1,12 +1,7 @@
 import 'package:chat_app_flutter/l10n/app_localizations.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-
-int extractTimestamp(int id) {
-  const epoch = 1772841600;
-  const timeshift = 22;
-  return (id >> timeshift) + epoch;
-}
 
 String editedTimestamp(int timestamp) {
   final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000)
@@ -14,9 +9,8 @@ String editedTimestamp(int timestamp) {
   return DateFormat.yMd().add_jm().format(dateTime);
 }
 
-String getDate(BuildContext context, int id) {
-  final timestamp = extractTimestamp(id);
-  final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp).toLocal();
+String getDate(BuildContext context, SnowflakeId id) {
+  final dateTime = DateTime.fromMillisecondsSinceEpoch(id.timestamp).toLocal();
 
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -33,9 +27,8 @@ String getDate(BuildContext context, int id) {
   }
 }
 
-String getDayDate(BuildContext context, int id) {
-  final timestamp = extractTimestamp(id);
-  final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp).toLocal();
+String getDayDate(BuildContext context, SnowflakeId id) {
+  final dateTime = DateTime.fromMillisecondsSinceEpoch(id.timestamp).toLocal();
 
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -52,23 +45,19 @@ String getDayDate(BuildContext context, int id) {
   }
 }
 
-String getShortDate(int id) {
-  final timestamp = extractTimestamp(id);
-  final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp).toLocal();
+String getShortDate(SnowflakeId id) {
+  final dateTime = DateTime.fromMillisecondsSinceEpoch(id.timestamp).toLocal();
   return DateFormat.Hm().format(dateTime);
 }
 
-bool isSameDay(int currentId, int nextId) {
-  final c = DateTime.fromMillisecondsSinceEpoch(extractTimestamp(currentId));
-  final n = DateTime.fromMillisecondsSinceEpoch(extractTimestamp(nextId));
+bool isSameDay(SnowflakeId currentId, SnowflakeId nextId) {
+  final c = DateTime.fromMillisecondsSinceEpoch(currentId.timestamp);
+  final n = DateTime.fromMillisecondsSinceEpoch(nextId.timestamp);
   return (c.year == n.year && c.month == n.month && c.day == n.day);
 }
 
-bool isOlderThanFiveMins(int currentId, int nextId) {
-  final c = extractTimestamp(currentId);
-  final n = extractTimestamp(nextId);
-
-  final difference = n - c;
+bool isOlderThanFiveMins(SnowflakeId currentId, SnowflakeId nextId) {
+  final difference = nextId.timestamp - currentId.timestamp;
 
   return difference > 300_000; // 5 mins in ms
 }

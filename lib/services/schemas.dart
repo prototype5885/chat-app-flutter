@@ -1,5 +1,7 @@
+import 'package:chat_app_flutter/services/snowflake_id.dart';
+
 class UserSchema {
-  final int id;
+  final SnowflakeId id;
   final String? username;
   final String displayName;
   final String? picture;
@@ -17,7 +19,7 @@ class UserSchema {
 
   factory UserSchema.fromJson(Map<String, dynamic> json) {
     return UserSchema(
-      id: json['id'],
+      id: SnowflakeId.fromString(json['id']),
       username: json['username'],
       displayName: json['display_name'],
       picture: json['picture'],
@@ -41,7 +43,7 @@ class UserEditRequest {
 }
 
 class UserEditResponse {
-  final int id;
+  final SnowflakeId id;
   final String? displayName;
   final String? picture;
   final String? customStatus;
@@ -55,7 +57,7 @@ class UserEditResponse {
 
   factory UserEditResponse.fromJson(Map<String, dynamic> json) {
     return UserEditResponse(
-      id: json['id'],
+      id: SnowflakeId.fromString(json['id']),
       displayName: json['display_name'],
       picture: json['picture'],
       customStatus: json['custom_status'],
@@ -64,19 +66,22 @@ class UserEditResponse {
 }
 
 class UserOnline {
-  final int id;
+  final SnowflakeId id;
   final bool online;
 
   UserOnline({required this.id, required this.online});
 
   factory UserOnline.fromJson(Map<String, dynamic> json) {
-    return UserOnline(id: json['id'], online: json['online']);
+    return UserOnline(
+      id: SnowflakeId.fromString(json['id']),
+      online: json['online'],
+    );
   }
 }
 
 class ServerSchema {
-  final int? id;
-  final int? ownerId;
+  final SnowflakeId? id;
+  final SnowflakeId? ownerId;
   final String name;
   final String? picture;
   final String? banner;
@@ -93,8 +98,8 @@ class ServerSchema {
 
   factory ServerSchema.fromJson(Map<String, dynamic> json) {
     return ServerSchema(
-      id: json['id'],
-      ownerId: json['owner_id'],
+      id: SnowflakeId.fromString(json['id']),
+      ownerId: SnowflakeId.fromString(json['owner_id']),
       name: json['name'],
       picture: json['picture'],
       banner: json['banner'],
@@ -128,16 +133,16 @@ class ServerEditRequest {
 }
 
 class ChannelSchema {
-  final int id;
-  final int serverId;
+  final SnowflakeId id;
+  final SnowflakeId serverId;
   final String name;
 
   ChannelSchema({required this.id, required this.serverId, required this.name});
 
   factory ChannelSchema.fromJson(Map<String, dynamic> json) {
     return ChannelSchema(
-      id: json['id'],
-      serverId: json['server_id'],
+      id: SnowflakeId.fromString(json['id']),
+      serverId: SnowflakeId.fromString(json['server_id']),
       name: json['name'],
     );
   }
@@ -202,7 +207,7 @@ class Attachment {
 }
 
 class MessageEditResponse {
-  final int id;
+  final SnowflakeId id;
   final String message;
   final int edited;
 
@@ -214,7 +219,7 @@ class MessageEditResponse {
 
   factory MessageEditResponse.fromJson(Map<String, dynamic> json) {
     return MessageEditResponse(
-      id: json['id'],
+      id: SnowflakeId.fromString(json['id']),
       message: json['message'],
       edited: json['edited'],
     );
@@ -222,9 +227,9 @@ class MessageEditResponse {
 }
 
 class MessageResponse {
-  final int id;
-  final int senderId;
-  final int channelId;
+  final SnowflakeId id;
+  final SnowflakeId senderId;
+  final SnowflakeId channelId;
   String message;
   final List<Attachment>? attachments;
   int? edited;
@@ -250,9 +255,9 @@ class MessageResponse {
     }
 
     return MessageResponse(
-      id: json['id'],
-      senderId: json['sender_id'],
-      channelId: json['channel_id'],
+      id: SnowflakeId.fromString(json['id']),
+      senderId: SnowflakeId.fromString(json['sender_id']),
+      channelId: SnowflakeId.fromString(json['channel_id']),
       message: json['message'],
       attachments: parsedAttachments,
       edited: json['edited'],
@@ -268,14 +273,14 @@ class MessageResponse {
 }
 
 class TypingSchema {
-  final int userId;
+  final SnowflakeId userId;
   final String? displayName;
 
   TypingSchema({required this.userId, this.displayName});
 
   factory TypingSchema.fromJson(Map<String, dynamic> json) {
     return TypingSchema(
-      userId: json['user_id'],
+      userId: SnowflakeId.fromString(json['user_id']),
       displayName: json['display_name'],
     );
   }

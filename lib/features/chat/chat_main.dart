@@ -4,6 +4,7 @@ import 'package:chat_app_flutter/features/chat/message_list.dart';
 import 'package:chat_app_flutter/features/chat/top.dart';
 import 'package:chat_app_flutter/features/icons/hashtag.dart';
 import 'package:chat_app_flutter/services/schemas.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:chat_app_flutter/services/states.dart' as state;
 import 'package:chat_app_flutter/features/chat/server_list.dart';
 import 'package:chat_app_flutter/features/chat/user_panel.dart';
@@ -18,8 +19,8 @@ class Chat extends StatefulWidget {
     required this.sessionId,
   });
   final bool isDemo;
-  final int userId;
-  final int sessionId;
+  final SnowflakeId userId;
+  final SnowflakeId sessionId;
 
   @override
   State<Chat> createState() => _ChatState();

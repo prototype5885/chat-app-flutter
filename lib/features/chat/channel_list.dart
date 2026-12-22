@@ -6,6 +6,7 @@ import 'package:chat_app_flutter/features/icons/hashtag.dart';
 import 'package:chat_app_flutter/features/shared/middle_click_scroll.dart';
 import 'package:chat_app_flutter/l10n/app_localizations.dart';
 import 'package:chat_app_flutter/services/schemas.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:chat_app_flutter/services/states.dart' as state;
 import 'package:chat_app_flutter/features/shared/button_list.dart';
 import 'package:chat_app_flutter/features/shared/divider_wrapper.dart';
@@ -28,8 +29,8 @@ class ChannelList extends StatefulWidget {
 
   final bool isDemo;
   final ServerSchema server;
-  final int sessionId;
-  final int userId;
+  final SnowflakeId sessionId;
+  final SnowflakeId userId;
   final Function(ChannelSchema) onChannelSelect;
 
   @override

@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:chat_app_flutter/features/chat/typing_dots.dart';
 import 'package:chat_app_flutter/l10n/app_localizations.dart';
 import 'package:chat_app_flutter/services/session.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:chat_app_flutter/services/states.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,7 +13,7 @@ class UsersTyping extends StatefulWidget {
     required this.userId,
     required this.isAtBottom,
   });
-  final int userId;
+  final SnowflakeId userId;
   final bool isAtBottom;
 
   @override
@@ -19,7 +22,7 @@ class UsersTyping extends StatefulWidget {
 
 class UsersTypingState extends State<UsersTyping>
     with SingleTickerProviderStateMixin {
-  Map<int, String> usersTyping = {};
+  Map<SnowflakeId, String> usersTyping = {};
   late final AnimationController _controller;
 
   @override
@@ -32,8 +35,10 @@ class UsersTypingState extends State<UsersTyping>
 
         final action = int.parse(data.substring(0, firstSpace));
         final userId = secondSpace != -1
-            ? int.parse(data.substring(firstSpace + 1, secondSpace))
-            : int.parse(data.substring(firstSpace + 1));
+            ? SnowflakeId.fromString(
+                data.substring(firstSpace + 1, secondSpace),
+              )
+            : SnowflakeId.fromString(data.substring(firstSpace + 1));
         final displayname = secondSpace != -1
             ? data.substring(secondSpace + 1)
             : 'Unknown user';

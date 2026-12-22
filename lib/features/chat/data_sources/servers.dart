@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:chat_app_flutter/services/dio_client.dart';
 import 'package:chat_app_flutter/services/schemas.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:dio/dio.dart';
 
 // fetch the servers the user is in
@@ -12,7 +13,11 @@ Future<List<ServerSchema>> fetchServers(bool isDemo) async {
     final alphabet = List.generate(26, (i) => String.fromCharCode(65 + i));
     return List.generate(26, (index) {
       final letter = alphabet[index % 26];
-      return ServerSchema(id: index, ownerId: 0, name: letter);
+      return ServerSchema(
+        id: SnowflakeId(index),
+        ownerId: SnowflakeId(0),
+        name: letter,
+      );
     });
   }
 

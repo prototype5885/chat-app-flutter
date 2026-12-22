@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:chat_app_flutter/features/chat/chat_main.dart';
 import 'package:chat_app_flutter/l10n/app_localizations.dart';
 import 'package:chat_app_flutter/services/session.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:chat_app_flutter/services/states.dart' as state;
 import 'package:material_ui/material_ui.dart';
 
@@ -16,8 +17,8 @@ class ChatEntry extends StatefulWidget {
 }
 
 class ChatEntryState extends State<ChatEntry> {
-  int userId = 0;
-  int sessionId = 0;
+  var userId = SnowflakeId(0);
+  var sessionId = SnowflakeId(0);
 
   String sseErrorMsg = "";
 
@@ -26,8 +27,8 @@ class ChatEntryState extends State<ChatEntry> {
     if (!widget.isDemo) {
       _startSession();
     } else {
-      userId = 1;
-      sessionId = 1;
+      userId = SnowflakeId(1);
+      sessionId = SnowflakeId(1);
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -35,14 +36,14 @@ class ChatEntryState extends State<ChatEntry> {
       if (!widget.isDemo) {
         events.on('user_id', (String msg) {
           setState(() {
-            userId = int.parse(msg);
+            userId = SnowflakeId.fromString(msg);
           });
           log('User ID has been set to: $userId');
         });
 
         events.on('session_id', (String msg) {
           setState(() {
-            sessionId = int.parse(msg);
+            sessionId = SnowflakeId.fromString(msg);
           });
           log('Session ID has been set to: $sessionId');
         });
@@ -62,10 +63,10 @@ class ChatEntryState extends State<ChatEntry> {
     try {
       await connectSSE();
     } catch (e) {
-      if (userId != 0 || sessionId != 0) {
+      if (userId != SnowflakeId(0) || sessionId != SnowflakeId(0)) {
         setState(() {
-          userId = 0;
-          sessionId = 0;
+          userId = SnowflakeId(0);
+          sessionId = SnowflakeId(0);
         });
       }
 

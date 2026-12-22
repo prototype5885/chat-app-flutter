@@ -10,6 +10,7 @@ import 'package:chat_app_flutter/services/date.dart';
 import 'package:chat_app_flutter/services/dio_client.dart';
 import 'package:chat_app_flutter/services/schemas.dart';
 import 'package:chat_app_flutter/services/session.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:chat_app_flutter/services/states.dart' as state;
 import 'package:chat_app_flutter/features/shared/context_menu.dart';
 import 'package:chat_app_flutter/features/shared/context_menu_button.dart';
@@ -26,7 +27,7 @@ class MessageRow extends ChatRow {
 }
 
 class DateDividerRow extends ChatRow {
-  final int id;
+  final SnowflakeId id;
   DateDividerRow(this.id);
 }
 
@@ -40,8 +41,8 @@ class MessageList extends StatefulWidget {
   });
   final bool isDemo;
   final ChannelSchema channel;
-  final int sessionId;
-  final int userId;
+  final SnowflakeId sessionId;
+  final SnowflakeId userId;
 
   @override
   State<MessageList> createState() => _MessageListState();
@@ -152,8 +153,8 @@ class _MessageListState extends State<MessageList> {
       final demoMessages = <MessageResponse>[
         for (int i = 0; i < 32; i++)
           MessageResponse(
-            id: 0,
-            senderId: 0,
+            id: SnowflakeId(0),
+            senderId: SnowflakeId(0),
             channelId: widget.channel.id,
             message: 'Message $i',
             displayName: 'Sample user',
@@ -236,7 +237,7 @@ class _MessageListState extends State<MessageList> {
     );
   }
 
-  Widget _buildDayDivider(int id) {
+  Widget _buildDayDivider(SnowflakeId id) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
       child: Row(

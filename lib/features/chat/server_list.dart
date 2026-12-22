@@ -9,6 +9,7 @@ import 'package:chat_app_flutter/services/schemas.dart';
 import 'package:chat_app_flutter/features/chat/server_base.dart';
 import 'package:chat_app_flutter/features/shared/context_menu.dart';
 import 'package:chat_app_flutter/features/shared/context_menu_button.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,8 +24,8 @@ class ServerList extends StatefulWidget {
     required this.onServerSelect,
   });
   final bool isDemo;
-  final int userId;
-  final int sessionId;
+  final SnowflakeId userId;
+  final SnowflakeId sessionId;
   final VoidCallback onDmSelected;
   final Function(ServerSchema) onServerSelect;
 
@@ -36,7 +37,7 @@ class _ServerListState extends State<ServerList> {
   final ScrollController scrollController = ScrollController();
   late Future<void> serverListLoaded;
   late List<ServerSchema> serverList = [];
-  int currentServerId = -1;
+  SnowflakeId currentServerId = SnowflakeId(-1);
 
   @override
   void initState() {

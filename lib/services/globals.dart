@@ -1,3 +1,4 @@
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +10,7 @@ Uri get backend {
 
 const cors = true;
 
-const int directMessagesServerId = 100;
+const directMessagesServerId = SnowflakeId(100);
 
 Color getHoverColor(bool dark) {
   if (dark) {

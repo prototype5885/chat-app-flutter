@@ -1,12 +1,13 @@
 import 'package:chat_app_flutter/services/schemas.dart';
 import 'package:chat_app_flutter/features/chat/avatar.dart';
 import 'package:chat_app_flutter/features/shared/button_list.dart';
+import 'package:chat_app_flutter/services/snowflake_id.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UserCard extends StatelessWidget {
   const UserCard({super.key, required this.user, required this.onClicked});
   final UserSchema user;
-  final Function(int) onClicked;
+  final Function(SnowflakeId) onClicked;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class UserCard extends StatelessWidget {
 class UserCardRaw extends StatelessWidget {
   const UserCardRaw({super.key, required this.user, required this.onClicked});
   final UserSchema user;
-  final Function(int) onClicked;
+  final Function(SnowflakeId) onClicked;
 
   @override
   Widget build(BuildContext context) {
