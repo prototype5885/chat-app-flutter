@@ -153,8 +153,8 @@ class _MessageListState extends State<MessageList> {
       final demoMessages = <MessageResponse>[
         for (int i = 0; i < 32; i++)
           MessageResponse(
-            id: SnowflakeId(0),
-            senderId: SnowflakeId(0),
+            id: SnowflakeId.fromInt(0),
+            senderId: SnowflakeId.fromInt(0),
             channelId: widget.channel.id,
             message: 'Message $i',
             displayName: 'Sample user',

@@ -10,7 +10,7 @@ Uri get backend {
 
 const cors = true;
 
-const directMessagesServerId = SnowflakeId(100);
+var directMessagesServerId = SnowflakeId.fromInt(100);
 
 Color getHoverColor(bool dark) {
   if (dark) {

@@ -17,8 +17,8 @@ class ChatEntry extends StatefulWidget {
 }
 
 class ChatEntryState extends State<ChatEntry> {
-  var userId = SnowflakeId(0);
-  var sessionId = SnowflakeId(0);
+  var userId = SnowflakeId.fromInt(0);
+  var sessionId = SnowflakeId.fromInt(0);
 
   String sseErrorMsg = "";
 
@@ -27,8 +27,8 @@ class ChatEntryState extends State<ChatEntry> {
     if (!widget.isDemo) {
       _startSession();
     } else {
-      userId = SnowflakeId(1);
-      sessionId = SnowflakeId(1);
+      userId = SnowflakeId.fromInt(1);
+      sessionId = SnowflakeId.fromInt(1);
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -63,10 +63,11 @@ class ChatEntryState extends State<ChatEntry> {
     try {
       await connectSSE();
     } catch (e) {
-      if (userId != SnowflakeId(0) || sessionId != SnowflakeId(0)) {
+      if (userId != SnowflakeId.fromInt(0) ||
+          sessionId != SnowflakeId.fromInt(0)) {
         setState(() {
-          userId = SnowflakeId(0);
-          sessionId = SnowflakeId(0);
+          userId = SnowflakeId.fromInt(0);
+          sessionId = SnowflakeId.fromInt(0);
         });
       }
 
@@ -83,7 +84,9 @@ class ChatEntryState extends State<ChatEntry> {
 
     return SafeArea(
       child: Scaffold(
-        body: (userId == 0 && sessionId == 0)
+        body:
+            (userId == SnowflakeId.fromInt(0) &&
+                sessionId == SnowflakeId.fromInt(0))
             ? Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

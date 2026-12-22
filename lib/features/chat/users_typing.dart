@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:chat_app_flutter/features/chat/typing_dots.dart';
 import 'package:chat_app_flutter/l10n/app_localizations.dart';
 import 'package:chat_app_flutter/services/session.dart';

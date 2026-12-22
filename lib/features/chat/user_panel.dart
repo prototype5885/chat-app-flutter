@@ -36,7 +36,7 @@ class _UserPanelState extends State<UserPanel> {
         setState(() {
           _user = UserSchema.fromJson(response.data);
         });
-      } on Exception catch (e) {
+      } on Exception catch (_) {
         // TODO
       }
     } else {

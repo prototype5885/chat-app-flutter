@@ -16,7 +16,7 @@ Future<List<ChannelSchema>> fetchChannels(
   if (isDemo) {
     return List.generate(26, (index) {
       return ChannelSchema(
-        id: SnowflakeId(index),
+        id: SnowflakeId.fromInt(index),
         serverId: serverId,
         name: 'Channel $index',
       );

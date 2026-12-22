@@ -44,7 +44,7 @@ class _MemberListState extends State<MemberList> {
         setState(() {
           _memberList = UserSchema.fromJsonList(response.data);
         });
-      } on Exception catch (e) {
+      } on Exception catch (_) {
         // TODO
       }
     } else {

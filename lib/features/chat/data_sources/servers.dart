@@ -14,8 +14,8 @@ Future<List<ServerSchema>> fetchServers(bool isDemo) async {
     return List.generate(26, (index) {
       final letter = alphabet[index % 26];
       return ServerSchema(
-        id: SnowflakeId(index),
-        ownerId: SnowflakeId(0),
+        id: SnowflakeId.fromInt(index),
+        ownerId: SnowflakeId.fromInt(0),
         name: letter,
       );
     });

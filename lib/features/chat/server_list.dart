@@ -37,7 +37,7 @@ class _ServerListState extends State<ServerList> {
   final ScrollController scrollController = ScrollController();
   late Future<void> serverListLoaded;
   late List<ServerSchema> serverList = [];
-  SnowflakeId currentServerId = SnowflakeId(-1);
+  SnowflakeId currentServerId = SnowflakeId.fromInt(-1);
 
   @override
   void initState() {
