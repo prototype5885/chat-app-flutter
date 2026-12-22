@@ -3,13 +3,12 @@ class SnowflakeId {
   static const int _timeshift = 22;
 
   final int value;
+  final int timestamp;
 
-  const SnowflakeId(this.value);
+  SnowflakeId(this.value) : timestamp = (value >> _timeshift) + _epoch;
 
   factory SnowflakeId.fromInt(int value) => SnowflakeId(value);
   factory SnowflakeId.fromString(String value) => SnowflakeId(int.parse(value));
-
-  int get timestamp => (value >> _timeshift) + _epoch;
 
   @override
   bool operator ==(Object other) =>
