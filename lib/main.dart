@@ -3,6 +3,9 @@ import 'package:chat_app_flutter/features/home.dart';
 import 'package:chat_app_flutter/services/dio_client.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+
+import 'dart:io' show Platform;
 
 import 'l10n/app_localizations.dart';
 
@@ -76,12 +79,17 @@ class MainApp extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       locale: const Locale('en'),
       builder: (context, child) {
-        return Column(
-          children: [
-            const Titlebar(),
-            Expanded(child: child!),
-          ],
-        );
+        // have to do 2 if checks because Platform.xxx can't be used on web
+        return kIsWeb
+            ? child!
+            : Platform.isWindows || Platform.isLinux || Platform.isMacOS
+            ? Column(
+                children: [
+                  const Titlebar(),
+                  Expanded(child: child!),
+                ],
+              )
+            : child!;
       },
       home: const Home(),
     );
