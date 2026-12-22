@@ -24,8 +24,6 @@ class _TitlebarState extends State<Titlebar> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    const double iconSize = 16;
-
     return DragToMoveArea(
       child: Material(
         color: colorScheme.surfaceContainerLowest,
@@ -55,19 +53,22 @@ class _TitlebarState extends State<Titlebar> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      onPressed: _window.minimize,
-                      icon: const Icon(Icons.remove_outlined, size: iconSize),
+                    _windowButton(
+                      _window.minimize,
+                      Icons.remove_outlined,
+                      null,
                     ),
-                    IconButton(
-                      onPressed: () => _window.isMaximized
+                    _windowButton(
+                      () => _window.isMaximized
                           ? _window.unmaximize()
                           : _window.maximize(),
-                      icon: const Icon(Icons.square_outlined, size: iconSize),
+                      Icons.square_outlined,
+                      null,
                     ),
-                    IconButton(
-                      onPressed: _window.close,
-                      icon: const Icon(Icons.close_outlined, size: iconSize),
+                    _windowButton(
+                      _window.close,
+                      Icons.close_outlined,
+                      Colors.red,
                     ),
                   ],
                 ),
@@ -76,6 +77,22 @@ class _TitlebarState extends State<Titlebar> {
           ),
         ),
       ),
+    );
+  }
+
+  IconButton _windowButton(
+    void Function()? onPressed,
+    IconData ico,
+    Color? hoverColor,
+  ) {
+    return IconButton(
+      onPressed: onPressed,
+      icon: Icon(ico, size: 16),
+      hoverColor: hoverColor,
+      style: IconButton.styleFrom(
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      ),
+      splashColor: Colors.transparent,
     );
   }
 }
