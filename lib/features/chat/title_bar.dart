@@ -17,7 +17,6 @@ class _TitlebarState extends State<Titlebar> {
     super.initState();
 
     _window = WindowManager.instance.getCurrent()!;
-    _window.titleBarStyle = TitleBarStyle.hidden;
   }
 
   @override

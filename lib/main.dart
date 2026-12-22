@@ -4,12 +4,19 @@ import 'package:chat_app_flutter/services/dio_client.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:window_manager/window_manager.dart';
 
 import 'dart:io' show Platform;
 
 import 'l10n/app_localizations.dart';
 
 void main() async {
+  if (!kIsWeb) {
+    // titlebar needs to be hidden here in main function
+    // otherwise it will cry in terminal about exceptions
+    WindowManager.instance.getCurrent()!.titleBarStyle = TitleBarStyle.hidden;
+  }
+
   CachedNetworkImage.logLevel = CacheManagerLogLevel.debug;
 
   await setupCookieJar();
