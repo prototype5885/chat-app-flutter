@@ -1,5 +1,5 @@
 class SnowflakeId {
-  static final BigInt _epoch = BigInt.from(1772841600);
+  static final BigInt _epoch = BigInt.from(1772841600000);
   static const int _timeshift = 22;
 
   final String value;

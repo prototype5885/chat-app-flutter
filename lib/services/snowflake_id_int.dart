@@ -1,5 +1,5 @@
 class SnowflakeId {
-  static const int _epoch = 1772841600;
+  static const int _epoch = 1772841600000;
   static const int _timeshift = 22;
 
   final int value;
